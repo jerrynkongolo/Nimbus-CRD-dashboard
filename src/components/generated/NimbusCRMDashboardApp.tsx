@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Search, Plus, Bell, HelpCircle, User, ChevronDown, Home, Inbox, Users, Building2, Contact, Handshake, BarChart3, Calendar, CheckSquare, PieChart, Settings, Bot, Activity, Clock, Menu, X } from 'lucide-react';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Area, AreaChart } from 'recharts';
 interface KPITileProps {
   title: string;
   value: string;
@@ -245,50 +246,128 @@ export const NimbusCRMDashboardApp: React.FC = () => {
               
               {/* Chart Placeholder */}
               <div className="h-64 bg-muted/30 rounded-lg flex items-center justify-center" data-magicpath-id="78" data-magicpath-path="NimbusCRMDashboardApp.tsx">
-                <div className="text-center" data-magicpath-id="79" data-magicpath-path="NimbusCRMDashboardApp.tsx">
-                  <BarChart3 size={48} className="text-muted-foreground mx-auto mb-2" data-magicpath-id="80" data-magicpath-path="NimbusCRMDashboardApp.tsx" />
-                  <p className="text-sm text-muted-foreground" data-magicpath-id="81" data-magicpath-path="NimbusCRMDashboardApp.tsx">Chart visualization would go here</p>
-                </div>
+                <ResponsiveContainer width="100%" height="100%" data-magicpath-id="79" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+                  <AreaChart data={[{
+                  name: 'Jan',
+                  visitors: 4000,
+                  revenue: 2400
+                }, {
+                  name: 'Feb',
+                  visitors: 3000,
+                  revenue: 1398
+                }, {
+                  name: 'Mar',
+                  visitors: 2000,
+                  revenue: 9800
+                }, {
+                  name: 'Apr',
+                  visitors: 2780,
+                  revenue: 3908
+                }, {
+                  name: 'May',
+                  visitors: 1890,
+                  revenue: 4800
+                }, {
+                  name: 'Jun',
+                  visitors: 2390,
+                  revenue: 3800
+                }, {
+                  name: 'Jul',
+                  visitors: 3490,
+                  revenue: 4300
+                }, {
+                  name: 'Aug',
+                  visitors: 4200,
+                  revenue: 5200
+                }, {
+                  name: 'Sep',
+                  visitors: 3800,
+                  revenue: 4900
+                }, {
+                  name: 'Oct',
+                  visitors: 4500,
+                  revenue: 5800
+                }, {
+                  name: 'Nov',
+                  visitors: 5200,
+                  revenue: 6200
+                }, {
+                  name: 'Dec',
+                  visitors: 5800,
+                  revenue: 7100
+                }]} margin={{
+                  top: 10,
+                  right: 30,
+                  left: 0,
+                  bottom: 0
+                }} data-magicpath-id="80" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+                    <defs data-magicpath-id="81" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+                      <linearGradient id="colorVisitors" x1="0" y1="0" x2="0" y2="1" data-magicpath-id="82" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+                        <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3} />
+                        <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0} />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.3} data-magicpath-id="83" data-magicpath-path="NimbusCRMDashboardApp.tsx" />
+                    <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{
+                    fontSize: 12,
+                    fill: 'hsl(var(--muted-foreground))'
+                  }} data-magicpath-id="84" data-magicpath-path="NimbusCRMDashboardApp.tsx" />
+                    <YAxis axisLine={false} tickLine={false} tick={{
+                    fontSize: 12,
+                    fill: 'hsl(var(--muted-foreground))'
+                  }} data-magicpath-id="85" data-magicpath-path="NimbusCRMDashboardApp.tsx" />
+                    <Tooltip contentStyle={{
+                    backgroundColor: 'hsl(var(--card))',
+                    border: '1px solid hsl(var(--border))',
+                    borderRadius: '8px',
+                    boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)',
+                    fontSize: '12px'
+                  }} labelStyle={{
+                    color: 'hsl(var(--foreground))'
+                  }} data-magicpath-id="86" data-magicpath-path="NimbusCRMDashboardApp.tsx" />
+                    <Area type="monotone" dataKey="visitors" stroke="hsl(var(--primary))" strokeWidth={2} fillOpacity={1} fill="url(#colorVisitors)" data-magicpath-id="87" data-magicpath-path="NimbusCRMDashboardApp.tsx" />
+                  </AreaChart>
+                </ResponsiveContainer>
               </div>
             </div>
 
             {/* Bottom Section */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6" data-magicpath-id="82" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6" data-magicpath-id="88" data-magicpath-path="NimbusCRMDashboardApp.tsx">
               {/* Recent Activity */}
-              <div className="bg-card/50 backdrop-blur-sm border border-border rounded-xl p-6" data-magicpath-id="83" data-magicpath-path="NimbusCRMDashboardApp.tsx">
-                <h3 className="text-lg font-semibold text-foreground mb-4" data-magicpath-id="84" data-magicpath-path="NimbusCRMDashboardApp.tsx">Recent Activity</h3>
-                <div className="space-y-4" data-magicpath-id="85" data-magicpath-path="NimbusCRMDashboardApp.tsx">
-                  {[1, 2, 3].map(item => <div key={item} className="flex items-start space-x-3" data-magicpath-id="86" data-magicpath-path="NimbusCRMDashboardApp.tsx">
-                      <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center" data-magicpath-id="87" data-magicpath-path="NimbusCRMDashboardApp.tsx">
-                        <Activity size={16} className="text-primary" data-magicpath-id="88" data-magicpath-path="NimbusCRMDashboardApp.tsx" />
+              <div className="bg-card/50 backdrop-blur-sm border border-border rounded-xl p-6" data-magicpath-id="89" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+                <h3 className="text-lg font-semibold text-foreground mb-4" data-magicpath-id="90" data-magicpath-path="NimbusCRMDashboardApp.tsx">Recent Activity</h3>
+                <div className="space-y-4" data-magicpath-id="91" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+                  {[1, 2, 3].map(item => <div key={item} className="flex items-start space-x-3" data-magicpath-id="92" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+                      <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center" data-magicpath-id="93" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+                        <Activity size={16} className="text-primary" data-magicpath-id="94" data-magicpath-path="NimbusCRMDashboardApp.tsx" />
                       </div>
-                      <div className="flex-1" data-magicpath-id="89" data-magicpath-path="NimbusCRMDashboardApp.tsx">
-                        <p className="text-sm text-foreground" data-magicpath-id="90" data-magicpath-path="NimbusCRMDashboardApp.tsx">New lead created from website form</p>
-                        <p className="text-xs text-muted-foreground" data-magicpath-id="91" data-magicpath-path="NimbusCRMDashboardApp.tsx">2 minutes ago</p>
+                      <div className="flex-1" data-magicpath-id="95" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+                        <p className="text-sm text-foreground" data-magicpath-id="96" data-magicpath-path="NimbusCRMDashboardApp.tsx">New lead created from website form</p>
+                        <p className="text-xs text-muted-foreground" data-magicpath-id="97" data-magicpath-path="NimbusCRMDashboardApp.tsx">2 minutes ago</p>
                       </div>
                     </div>)}
                 </div>
               </div>
 
               {/* Quick Actions */}
-              <div className="bg-card/50 backdrop-blur-sm border border-border rounded-xl p-6" data-magicpath-id="92" data-magicpath-path="NimbusCRMDashboardApp.tsx">
-                <h3 className="text-lg font-semibold text-foreground mb-4" data-magicpath-id="93" data-magicpath-path="NimbusCRMDashboardApp.tsx">Quick Actions</h3>
-                <div className="grid grid-cols-2 gap-3" data-magicpath-id="94" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+              <div className="bg-card/50 backdrop-blur-sm border border-border rounded-xl p-6" data-magicpath-id="98" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+                <h3 className="text-lg font-semibold text-foreground mb-4" data-magicpath-id="99" data-magicpath-path="NimbusCRMDashboardApp.tsx">Quick Actions</h3>
+                <div className="grid grid-cols-2 gap-3" data-magicpath-id="100" data-magicpath-path="NimbusCRMDashboardApp.tsx">
                   {[{
                   label: "Add Contact",
-                  icon: <Contact size={16} data-magicpath-id="95" data-magicpath-path="NimbusCRMDashboardApp.tsx" />
+                  icon: <Contact size={16} data-magicpath-id="101" data-magicpath-path="NimbusCRMDashboardApp.tsx" />
                 }, {
                   label: "Create Deal",
-                  icon: <Handshake size={16} data-magicpath-id="96" data-magicpath-path="NimbusCRMDashboardApp.tsx" />
+                  icon: <Handshake size={16} data-magicpath-id="102" data-magicpath-path="NimbusCRMDashboardApp.tsx" />
                 }, {
                   label: "Schedule Call",
-                  icon: <Calendar size={16} data-magicpath-id="97" data-magicpath-path="NimbusCRMDashboardApp.tsx" />
+                  icon: <Calendar size={16} data-magicpath-id="103" data-magicpath-path="NimbusCRMDashboardApp.tsx" />
                 }, {
                   label: "Send Email",
-                  icon: <Inbox size={16} data-magicpath-id="98" data-magicpath-path="NimbusCRMDashboardApp.tsx" />
-                }].map((action, index) => <button key={index} className="flex items-center space-x-2 p-3 bg-background border border-border rounded-lg hover:bg-accent transition-colors" data-magicpath-id="99" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+                  icon: <Inbox size={16} data-magicpath-id="104" data-magicpath-path="NimbusCRMDashboardApp.tsx" />
+                }].map((action, index) => <button key={index} className="flex items-center space-x-2 p-3 bg-background border border-border rounded-lg hover:bg-accent transition-colors" data-magicpath-id="105" data-magicpath-path="NimbusCRMDashboardApp.tsx">
                       {action.icon}
-                      <span className="text-sm font-medium" data-magicpath-id="100" data-magicpath-path="NimbusCRMDashboardApp.tsx">{action.label}</span>
+                      <span className="text-sm font-medium" data-magicpath-id="106" data-magicpath-path="NimbusCRMDashboardApp.tsx">{action.label}</span>
                     </button>)}
                 </div>
               </div>
@@ -302,40 +381,40 @@ export const NimbusCRMDashboardApp: React.FC = () => {
       x: 320
     }} animate={{
       x: 0
-    }} className="w-80 bg-card/30 backdrop-blur-sm border-l border-border flex flex-col" data-magicpath-id="101" data-magicpath-path="NimbusCRMDashboardApp.tsx">
-          <div className="p-4 border-b border-border flex items-center justify-between" data-magicpath-id="102" data-magicpath-path="NimbusCRMDashboardApp.tsx">
-            <h3 className="font-semibold text-foreground" data-magicpath-id="103" data-magicpath-path="NimbusCRMDashboardApp.tsx">AI Copilot</h3>
-            <button onClick={() => setRightRailOpen(false)} className="p-1 text-muted-foreground hover:text-foreground" data-magicpath-id="104" data-magicpath-path="NimbusCRMDashboardApp.tsx">
-              <X size={16} data-magicpath-id="105" data-magicpath-path="NimbusCRMDashboardApp.tsx" />
+    }} className="w-80 bg-card/30 backdrop-blur-sm border-l border-border flex flex-col" data-magicpath-id="107" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+          <div className="p-4 border-b border-border flex items-center justify-between" data-magicpath-id="108" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+            <h3 className="font-semibold text-foreground" data-magicpath-id="109" data-magicpath-path="NimbusCRMDashboardApp.tsx">AI Copilot</h3>
+            <button onClick={() => setRightRailOpen(false)} className="p-1 text-muted-foreground hover:text-foreground" data-magicpath-id="110" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+              <X size={16} data-magicpath-id="111" data-magicpath-path="NimbusCRMDashboardApp.tsx" />
             </button>
           </div>
           
-          <div className="flex-1 p-4 space-y-4" data-magicpath-id="106" data-magicpath-path="NimbusCRMDashboardApp.tsx">
-            <div className="bg-background border border-border rounded-lg p-4" data-magicpath-id="107" data-magicpath-path="NimbusCRMDashboardApp.tsx">
-              <div className="flex items-start space-x-3" data-magicpath-id="108" data-magicpath-path="NimbusCRMDashboardApp.tsx">
-                <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center" data-magicpath-id="109" data-magicpath-path="NimbusCRMDashboardApp.tsx">
-                  <Bot size={16} className="text-primary" data-magicpath-id="110" data-magicpath-path="NimbusCRMDashboardApp.tsx" />
+          <div className="flex-1 p-4 space-y-4" data-magicpath-id="112" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+            <div className="bg-background border border-border rounded-lg p-4" data-magicpath-id="113" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+              <div className="flex items-start space-x-3" data-magicpath-id="114" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+                <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center" data-magicpath-id="115" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+                  <Bot size={16} className="text-primary" data-magicpath-id="116" data-magicpath-path="NimbusCRMDashboardApp.tsx" />
                 </div>
-                <div className="flex-1" data-magicpath-id="111" data-magicpath-path="NimbusCRMDashboardApp.tsx">
-                  <p className="text-sm text-foreground mb-2" data-magicpath-id="112" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+                <div className="flex-1" data-magicpath-id="117" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+                  <p className="text-sm text-foreground mb-2" data-magicpath-id="118" data-magicpath-path="NimbusCRMDashboardApp.tsx">
                     I noticed 3 deals in your pipeline haven't been updated in over a week. 
                     Would you like me to help prioritize follow-ups?
                   </p>
-                  <button className="text-xs text-primary hover:underline" data-magicpath-id="113" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+                  <button className="text-xs text-primary hover:underline" data-magicpath-id="119" data-magicpath-path="NimbusCRMDashboardApp.tsx">
                     Show me →
                   </button>
                 </div>
               </div>
             </div>
 
-            <div className="bg-background border border-border rounded-lg p-4" data-magicpath-id="114" data-magicpath-path="NimbusCRMDashboardApp.tsx">
-              <h4 className="font-medium text-foreground mb-3" data-magicpath-id="115" data-magicpath-path="NimbusCRMDashboardApp.tsx">Recent Records</h4>
-              <div className="space-y-3" data-magicpath-id="116" data-magicpath-path="NimbusCRMDashboardApp.tsx">
-                {[1, 2, 3].map(item => <div key={item} className="flex items-center space-x-3" data-magicpath-id="117" data-magicpath-path="NimbusCRMDashboardApp.tsx">
-                    <div className="w-6 h-6 bg-muted rounded-full" data-magicpath-id="118" data-magicpath-path="NimbusCRMDashboardApp.tsx"></div>
-                    <div className="flex-1" data-magicpath-id="119" data-magicpath-path="NimbusCRMDashboardApp.tsx">
-                      <p className="text-sm text-foreground" data-magicpath-id="120" data-magicpath-path="NimbusCRMDashboardApp.tsx">Acme Corp</p>
-                      <p className="text-xs text-muted-foreground" data-magicpath-id="121" data-magicpath-path="NimbusCRMDashboardApp.tsx">Updated 5m ago</p>
+            <div className="bg-background border border-border rounded-lg p-4" data-magicpath-id="120" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+              <h4 className="font-medium text-foreground mb-3" data-magicpath-id="121" data-magicpath-path="NimbusCRMDashboardApp.tsx">Recent Records</h4>
+              <div className="space-y-3" data-magicpath-id="122" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+                {[1, 2, 3].map(item => <div key={item} className="flex items-center space-x-3" data-magicpath-id="123" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+                    <div className="w-6 h-6 bg-muted rounded-full" data-magicpath-id="124" data-magicpath-path="NimbusCRMDashboardApp.tsx"></div>
+                    <div className="flex-1" data-magicpath-id="125" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+                      <p className="text-sm text-foreground" data-magicpath-id="126" data-magicpath-path="NimbusCRMDashboardApp.tsx">Acme Corp</p>
+                      <p className="text-xs text-muted-foreground" data-magicpath-id="127" data-magicpath-path="NimbusCRMDashboardApp.tsx">Updated 5m ago</p>
                     </div>
                   </div>)}
               </div>
@@ -344,8 +423,8 @@ export const NimbusCRMDashboardApp: React.FC = () => {
         </motion.div>}
 
       {/* Right Rail Toggle (when closed) */}
-      {!rightRailOpen && <button onClick={() => setRightRailOpen(true)} className="fixed right-4 top-1/2 transform -translate-y-1/2 p-2 bg-card border border-border rounded-lg shadow-lg hover:bg-accent transition-colors" data-magicpath-id="122" data-magicpath-path="NimbusCRMDashboardApp.tsx">
-          <Bot size={16} className="text-muted-foreground" data-magicpath-id="123" data-magicpath-path="NimbusCRMDashboardApp.tsx" />
+      {!rightRailOpen && <button onClick={() => setRightRailOpen(true)} className="fixed right-4 top-1/2 transform -translate-y-1/2 p-2 bg-card border border-border rounded-lg shadow-lg hover:bg-accent transition-colors" data-magicpath-id="128" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+          <Bot size={16} className="text-muted-foreground" data-magicpath-id="129" data-magicpath-path="NimbusCRMDashboardApp.tsx" />
         </button>}
     </div>;
 };
