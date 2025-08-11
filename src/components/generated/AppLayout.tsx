@@ -386,17 +386,41 @@ const RightUtilityRail: React.FC<RightUtilityRailProps> = ({
                 </h4>
                 <div className="space-y-3" data-magicpath-id="110" data-magicpath-path="AppLayout.tsx">
                   {[{
-                name: 'Acme Corp',
+                name: 'Acme Corporation',
                 type: 'Account',
-                time: '5m ago'
+                time: '5m ago',
+                value: '$125K ARR',
+                status: 'active'
               }, {
-                name: 'John Smith',
+                name: 'Sarah Johnson',
                 type: 'Contact',
-                time: '12m ago'
+                time: '12m ago',
+                value: 'VP of Sales',
+                status: 'hot'
               }, {
                 name: 'Q4 Enterprise Deal',
                 type: 'Opportunity',
-                time: '25m ago'
+                time: '25m ago',
+                value: '$50K',
+                status: 'negotiation'
+              }, {
+                name: 'TechStart Inc.',
+                type: 'Lead',
+                time: '1h ago',
+                value: 'Enterprise',
+                status: 'qualified'
+              }, {
+                name: 'Global Systems Ltd',
+                type: 'Account',
+                time: '2h ago',
+                value: '$200K ARR',
+                status: 'renewal'
+              }, {
+                name: 'Mike Chen',
+                type: 'Contact',
+                time: '3h ago',
+                value: 'CTO',
+                status: 'engaged'
               }].map((record, index) => <motion.div key={index} initial={{
                 opacity: 0,
                 x: 10
@@ -405,13 +429,23 @@ const RightUtilityRail: React.FC<RightUtilityRailProps> = ({
                 x: 0
               }} transition={{
                 delay: index * 0.05
-              }} className="flex items-center space-x-3 p-2 rounded-lg hover:bg-accent/30 cursor-pointer transition-colors" data-magicpath-id="111" data-magicpath-path="AppLayout.tsx">
+              }} className="flex items-center space-x-3 p-2 rounded-lg hover:bg-accent/30 cursor-pointer transition-colors group" data-magicpath-id="111" data-magicpath-path="AppLayout.tsx">
                       <div className="w-8 h-8 bg-gradient-to-br from-muted to-muted/50 rounded-full flex items-center justify-center" data-magicpath-id="112" data-magicpath-path="AppLayout.tsx">
-                        <FileText size={14} className="text-muted-foreground" data-magicpath-id="113" data-magicpath-path="AppLayout.tsx" />
+                        <span className="text-muted-foreground text-xs font-bold" data-magicpath-id="113" data-magicpath-path="AppLayout.tsx">
+                          {record.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
+                        </span>
                       </div>
-                      <div className="flex-1" data-magicpath-id="114" data-magicpath-path="AppLayout.tsx">
-                        <p className="text-sm font-medium text-foreground" data-magicpath-id="115" data-magicpath-path="AppLayout.tsx">{record.name}</p>
-                        <p className="text-xs text-muted-foreground" data-magicpath-id="116" data-magicpath-path="AppLayout.tsx">{record.type} • {record.time}</p>
+                      <div className="flex-1 min-w-0" data-magicpath-id="114" data-magicpath-path="AppLayout.tsx">
+                        <p className="text-sm font-medium text-foreground truncate" data-magicpath-id="115" data-magicpath-path="AppLayout.tsx">{record.name}</p>
+                        <div className="flex items-center space-x-2" data-magicpath-id="116" data-magicpath-path="AppLayout.tsx">
+                          <span className="text-xs text-muted-foreground" data-magicpath-id="117" data-magicpath-path="AppLayout.tsx">{record.type}</span>
+                          <span className="text-xs text-muted-foreground" data-magicpath-id="118" data-magicpath-path="AppLayout.tsx">•</span>
+                          <span className="text-xs text-muted-foreground" data-magicpath-id="119" data-magicpath-path="AppLayout.tsx">{record.time}</span>
+                        </div>
+                        <div className="flex items-center justify-between mt-1" data-magicpath-id="120" data-magicpath-path="AppLayout.tsx">
+                          <span className="text-xs font-medium text-primary" data-magicpath-id="121" data-magicpath-path="AppLayout.tsx">{record.value}</span>
+                          <div className={`w-2 h-2 rounded-full ${record.status === 'active' ? 'bg-emerald-500' : record.status === 'hot' ? 'bg-red-500' : record.status === 'negotiation' ? 'bg-amber-500' : record.status === 'qualified' ? 'bg-blue-500' : record.status === 'renewal' ? 'bg-purple-500' : 'bg-gray-400'}`} data-magicpath-id="122" data-magicpath-path="AppLayout.tsx" />
+                        </div>
                       </div>
                     </motion.div>)}
                 </div>
@@ -421,7 +455,7 @@ const RightUtilityRail: React.FC<RightUtilityRailProps> = ({
       </AnimatePresence>
 
       {/* Right Rail Toggle (when closed) */}
-      <AnimatePresence data-magicpath-id="117" data-magicpath-path="AppLayout.tsx">
+      <AnimatePresence data-magicpath-id="123" data-magicpath-path="AppLayout.tsx">
         {!open && <motion.button initial={{
         opacity: 0,
         x: 20
@@ -431,8 +465,8 @@ const RightUtilityRail: React.FC<RightUtilityRailProps> = ({
       }} exit={{
         opacity: 0,
         x: 20
-      }} onClick={onToggle} className="fixed right-4 top-1/2 transform -translate-y-1/2 p-3 bg-card/80 backdrop-blur-sm border border-border rounded-lg shadow-lg hover:bg-accent/50 transition-colors z-50" data-magicpath-id="118" data-magicpath-path="AppLayout.tsx">
-            <Bot size={18} className="text-primary" data-magicpath-id="119" data-magicpath-path="AppLayout.tsx" />
+      }} onClick={onToggle} className="fixed right-4 top-1/2 transform -translate-y-1/2 p-3 bg-card/80 backdrop-blur-sm border border-border rounded-lg shadow-lg hover:bg-accent/50 transition-colors z-50" data-magicpath-id="124" data-magicpath-path="AppLayout.tsx">
+            <Bot size={18} className="text-primary" data-magicpath-id="125" data-magicpath-path="AppLayout.tsx" />
           </motion.button>}
       </AnimatePresence>
     </>;
@@ -449,19 +483,19 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
 }) => {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [rightRailOpen, setRightRailOpen] = useState(true);
-  return <div className="h-screen w-full bg-gradient-to-br from-background via-background to-muted/20 flex overflow-hidden" data-magicpath-id="120" data-magicpath-path="AppLayout.tsx">
+  return <div className="h-screen w-full bg-gradient-to-br from-background via-background to-muted/20 flex overflow-hidden" data-magicpath-id="126" data-magicpath-path="AppLayout.tsx">
       {/* Left Sidebar */}
-      <LeftSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} data-magicpath-id="121" data-magicpath-path="AppLayout.tsx" />
+      <LeftSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} data-magicpath-id="127" data-magicpath-path="AppLayout.tsx" />
 
       {/* Main Content */}
-      <div className="flex-1 flex flex-col overflow-hidden" data-magicpath-id="122" data-magicpath-path="AppLayout.tsx">
-        <TopBar onQuickAdd={onQuickAdd} onSearch={onSearch} data-magicpath-id="123" data-magicpath-path="AppLayout.tsx" />
-        <main className="flex-1 overflow-auto" data-magicpath-id="124" data-magicpath-path="AppLayout.tsx">
+      <div className="flex-1 flex flex-col overflow-hidden" data-magicpath-id="128" data-magicpath-path="AppLayout.tsx">
+        <TopBar onQuickAdd={onQuickAdd} onSearch={onSearch} data-magicpath-id="129" data-magicpath-path="AppLayout.tsx" />
+        <main className="flex-1 overflow-auto" data-magicpath-id="130" data-magicpath-path="AppLayout.tsx">
           {children}
         </main>
       </div>
 
       {/* Right Utility Rail */}
-      <RightUtilityRail open={rightRailOpen} onToggle={() => setRightRailOpen(!rightRailOpen)} data-magicpath-id="125" data-magicpath-path="AppLayout.tsx" />
+      <RightUtilityRail open={rightRailOpen} onToggle={() => setRightRailOpen(!rightRailOpen)} data-magicpath-id="131" data-magicpath-path="AppLayout.tsx" />
     </div>;
 };

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { TrendingUp, TrendingDown, Users, DollarSign, Target, Calendar, BarChart3, PieChart, MapPin, Clock, Star, AlertTriangle, CheckCircle, ArrowRight, Filter, Download, RefreshCw, Eye, Phone, Mail, MessageSquare, Plus, MoreHorizontal, Zap, Brain, TrendingUp as TrendUp } from 'lucide-react';
+import { LineChart, Line, AreaChart, Area, BarChart, Bar, PieChart as RechartsPieChart, Cell, Pie, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, LabelList } from 'recharts';
 interface KPITileProps {
   title: string;
   value: string;
@@ -441,65 +442,334 @@ export const DashboardPage: React.FC = () => {
       </div>
 
       {/* Primary Charts Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6" data-magicpath-id="80" data-magicpath-path="DashboardPage.tsx">
-        {/* Revenue Trend Chart */}
-        <ChartCard title="Revenue Trend" subtitle="Monthly recurring revenue over time" actions={<div className="flex items-center space-x-2" data-magicpath-id="82" data-magicpath-path="DashboardPage.tsx">
-              <button className="p-2 text-muted-foreground hover:text-foreground hover:bg-accent rounded-lg transition-colors" data-magicpath-id="83" data-magicpath-path="DashboardPage.tsx">
-                <Download size={16} data-magicpath-id="84" data-magicpath-path="DashboardPage.tsx" />
-              </button>
-              <button className="p-2 text-muted-foreground hover:text-foreground hover:bg-accent rounded-lg transition-colors" data-magicpath-id="85" data-magicpath-path="DashboardPage.tsx">
-                <RefreshCw size={16} data-magicpath-id="86" data-magicpath-path="DashboardPage.tsx" />
-              </button>
-            </div>} data-magicpath-id="81" data-magicpath-path="DashboardPage.tsx">
-          <div className="h-64 bg-gradient-to-br from-muted/20 to-muted/40 rounded-lg flex items-center justify-center" data-magicpath-id="87" data-magicpath-path="DashboardPage.tsx">
-            <div className="text-center" data-magicpath-id="88" data-magicpath-path="DashboardPage.tsx">
-              <BarChart3 size={48} className="text-muted-foreground mx-auto mb-2" data-magicpath-id="89" data-magicpath-path="DashboardPage.tsx" />
-              <p className="text-sm text-muted-foreground" data-magicpath-id="90" data-magicpath-path="DashboardPage.tsx">Interactive chart visualization</p>
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-6" data-magicpath-id="80" data-magicpath-path="DashboardPage.tsx">
+        {/* Revenue Trend Chart - Takes 2 columns */}
+        <div className="xl:col-span-2" data-magicpath-id="81" data-magicpath-path="DashboardPage.tsx">
+          <ChartCard title="Revenue Trend" subtitle="Monthly recurring revenue with goal tracking" actions={<div className="flex items-center space-x-2" data-magicpath-id="83" data-magicpath-path="DashboardPage.tsx">
+                <button className="p-2 text-muted-foreground hover:text-foreground hover:bg-accent rounded-lg transition-colors" data-magicpath-id="84" data-magicpath-path="DashboardPage.tsx">
+                  <Download size={16} data-magicpath-id="85" data-magicpath-path="DashboardPage.tsx" />
+                </button>
+                <button className="p-2 text-muted-foreground hover:text-foreground hover:bg-accent rounded-lg transition-colors" data-magicpath-id="86" data-magicpath-path="DashboardPage.tsx">
+                  <RefreshCw size={16} data-magicpath-id="87" data-magicpath-path="DashboardPage.tsx" />
+                </button>
+              </div>} data-magicpath-id="82" data-magicpath-path="DashboardPage.tsx">
+            <div className="h-80" data-magicpath-id="88" data-magicpath-path="DashboardPage.tsx">
+              <ResponsiveContainer width="100%" height="100%" data-magicpath-id="89" data-magicpath-path="DashboardPage.tsx">
+                <AreaChart data={[{
+                month: 'Jan',
+                revenue: 45000,
+                goal: 50000,
+                deals: 12
+              }, {
+                month: 'Feb',
+                revenue: 52000,
+                goal: 55000,
+                deals: 15
+              }, {
+                month: 'Mar',
+                revenue: 48000,
+                goal: 60000,
+                deals: 11
+              }, {
+                month: 'Apr',
+                revenue: 61000,
+                goal: 65000,
+                deals: 18
+              }, {
+                month: 'May',
+                revenue: 55000,
+                goal: 70000,
+                deals: 14
+              }, {
+                month: 'Jun',
+                revenue: 67000,
+                goal: 75000,
+                deals: 20
+              }, {
+                month: 'Jul',
+                revenue: 72000,
+                goal: 80000,
+                deals: 22
+              }, {
+                month: 'Aug',
+                revenue: 69000,
+                goal: 85000,
+                deals: 19
+              }, {
+                month: 'Sep',
+                revenue: 78000,
+                goal: 90000,
+                deals: 24
+              }, {
+                month: 'Oct',
+                revenue: 85000,
+                goal: 95000,
+                deals: 26
+              }, {
+                month: 'Nov',
+                revenue: 92000,
+                goal: 100000,
+                deals: 28
+              }, {
+                month: 'Dec',
+                revenue: 98000,
+                goal: 105000,
+                deals: 30
+              }]} data-magicpath-id="90" data-magicpath-path="DashboardPage.tsx">
+                  <defs data-magicpath-id="91" data-magicpath-path="DashboardPage.tsx">
+                    <linearGradient id="revenueGradient" x1="0" y1="0" x2="0" y2="1" data-magicpath-id="92" data-magicpath-path="DashboardPage.tsx">
+                      <stop offset="5%" stopColor="#3B82F6" stopOpacity={0.3} />
+                      <stop offset="95%" stopColor="#3B82F6" stopOpacity={0.05} />
+                    </linearGradient>
+                    <linearGradient id="goalGradient" x1="0" y1="0" x2="0" y2="1" data-magicpath-id="93" data-magicpath-path="DashboardPage.tsx">
+                      <stop offset="5%" stopColor="#10B981" stopOpacity={0.2} />
+                      <stop offset="95%" stopColor="#10B981" stopOpacity={0.05} />
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" opacity={0.3} data-magicpath-id="94" data-magicpath-path="DashboardPage.tsx" />
+                  <XAxis dataKey="month" axisLine={false} tickLine={false} tick={{
+                  fontSize: 12,
+                  fill: '#6B7280'
+                }} data-magicpath-id="95" data-magicpath-path="DashboardPage.tsx" />
+                  <YAxis axisLine={false} tickLine={false} tick={{
+                  fontSize: 12,
+                  fill: '#6B7280'
+                }} tickFormatter={value => `$${(value / 1000).toFixed(0)}K`} data-magicpath-id="96" data-magicpath-path="DashboardPage.tsx" />
+                  <Tooltip contentStyle={{
+                  backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                  border: '1px solid #E5E7EB',
+                  borderRadius: '8px',
+                  boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
+                }} formatter={(value: any, name: string) => [name === 'revenue' ? `$${value.toLocaleString()}` : name === 'goal' ? `$${value.toLocaleString()}` : value, name === 'revenue' ? 'Actual Revenue' : name === 'goal' ? 'Goal' : 'Deals Closed']} data-magicpath-id="97" data-magicpath-path="DashboardPage.tsx" />
+                  <Area type="monotone" dataKey="goal" stroke="#10B981" strokeWidth={2} strokeDasharray="5 5" fill="url(#goalGradient)" fillOpacity={0.1} data-magicpath-id="98" data-magicpath-path="DashboardPage.tsx" />
+                  <Area type="monotone" dataKey="revenue" stroke="#3B82F6" strokeWidth={3} fill="url(#revenueGradient)" dot={{
+                  fill: '#3B82F6',
+                  strokeWidth: 2,
+                  r: 4
+                }} activeDot={{
+                  r: 6,
+                  stroke: '#3B82F6',
+                  strokeWidth: 2
+                }} data-magicpath-id="99" data-magicpath-path="DashboardPage.tsx" />
+                  <Legend wrapperStyle={{
+                  paddingTop: '20px'
+                }} iconType="line" data-magicpath-id="100" data-magicpath-path="DashboardPage.tsx" />
+                </AreaChart>
+              </ResponsiveContainer>
             </div>
+          </ChartCard>
+        </div>
+
+        {/* Sales Funnel - Takes 1 column */}
+        <ChartCard title="Sales Funnel" subtitle="Lead conversion through pipeline stages" data-magicpath-id="101" data-magicpath-path="DashboardPage.tsx">
+          <div className="h-80" data-magicpath-id="102" data-magicpath-path="DashboardPage.tsx">
+            <ResponsiveContainer width="100%" height="100%" data-magicpath-id="103" data-magicpath-path="DashboardPage.tsx">
+              <BarChart data={[{
+              stage: 'Leads',
+              count: 1250,
+              conversion: 100,
+              color: '#E5E7EB'
+            }, {
+              stage: 'MQL',
+              count: 875,
+              conversion: 70,
+              color: '#93C5FD'
+            }, {
+              stage: 'SQL',
+              count: 525,
+              conversion: 42,
+              color: '#60A5FA'
+            }, {
+              stage: 'Opportunity',
+              count: 315,
+              conversion: 25,
+              color: '#3B82F6'
+            }, {
+              stage: 'Won',
+              count: 189,
+              conversion: 15,
+              color: '#1D4ED8'
+            }]} layout="horizontal" margin={{
+              top: 20,
+              right: 30,
+              left: 20,
+              bottom: 5
+            }} data-magicpath-id="104" data-magicpath-path="DashboardPage.tsx">
+                <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" opacity={0.3} data-magicpath-id="105" data-magicpath-path="DashboardPage.tsx" />
+                <XAxis type="number" hide data-magicpath-id="106" data-magicpath-path="DashboardPage.tsx" />
+                <YAxis type="category" dataKey="stage" axisLine={false} tickLine={false} tick={{
+                fontSize: 12,
+                fill: '#6B7280'
+              }} width={80} data-magicpath-id="107" data-magicpath-path="DashboardPage.tsx" />
+                <Tooltip contentStyle={{
+                backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                border: '1px solid #E5E7EB',
+                borderRadius: '8px',
+                boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
+              }} formatter={(value: any, name: string) => [name === 'count' ? `${value} leads` : `${value}%`, name === 'count' ? 'Count' : 'Conversion Rate']} data-magicpath-id="108" data-magicpath-path="DashboardPage.tsx" />
+                <Bar dataKey="count" fill="#3B82F6" radius={[0, 4, 4, 0]} data-magicpath-id="109" data-magicpath-path="DashboardPage.tsx">
+                  <LabelList dataKey="conversion" position="right" formatter={(value: any) => `${value}%`} style={{
+                  fontSize: '12px',
+                  fill: '#6B7280'
+                }} data-magicpath-id="110" data-magicpath-path="DashboardPage.tsx" />
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </ChartCard>
+      </div>
+
+      {/* Secondary Charts Row */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6" data-magicpath-id="111" data-magicpath-path="DashboardPage.tsx">
+        {/* Pipeline by Stage */}
+        <ChartCard title="Pipeline by Stage" subtitle="Deal distribution across sales stages" data-magicpath-id="112" data-magicpath-path="DashboardPage.tsx">
+          <div className="h-64" data-magicpath-id="113" data-magicpath-path="DashboardPage.tsx">
+            <ResponsiveContainer width="100%" height="100%" data-magicpath-id="114" data-magicpath-path="DashboardPage.tsx">
+              <RechartsPieChart data-magicpath-id="115" data-magicpath-path="DashboardPage.tsx">
+                <Pie data={[{
+                name: 'Prospecting',
+                value: 35,
+                fill: '#3B82F6'
+              }, {
+                name: 'Qualification',
+                value: 25,
+                fill: '#10B981'
+              }, {
+                name: 'Proposal',
+                value: 20,
+                fill: '#F59E0B'
+              }, {
+                name: 'Negotiation',
+                value: 15,
+                fill: '#7C3AED'
+              }, {
+                name: 'Closed Won',
+                value: 5,
+                fill: '#F97316'
+              }]} cx="50%" cy="50%" innerRadius={60} outerRadius={100} paddingAngle={2} dataKey="value" data-magicpath-id="116" data-magicpath-path="DashboardPage.tsx">
+                  {[{
+                  name: 'Prospecting',
+                  value: 35,
+                  fill: '#3B82F6'
+                }, {
+                  name: 'Qualification',
+                  value: 25,
+                  fill: '#10B981'
+                }, {
+                  name: 'Proposal',
+                  value: 20,
+                  fill: '#F59E0B'
+                }, {
+                  name: 'Negotiation',
+                  value: 15,
+                  fill: '#7C3AED'
+                }, {
+                  name: 'Closed Won',
+                  value: 5,
+                  fill: '#F97316'
+                }].map((entry, index) => <Cell key={`cell-${index}`} fill={entry.fill} data-magicpath-id="117" data-magicpath-path="DashboardPage.tsx" />)}
+                  <LabelList dataKey="value" position="outside" formatter={(value: any) => `${value}%`} style={{
+                  fontSize: '12px',
+                  fill: '#374151'
+                }} data-magicpath-id="118" data-magicpath-path="DashboardPage.tsx" />
+                </Pie>
+                <Tooltip contentStyle={{
+                backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                border: '1px solid #E5E7EB',
+                borderRadius: '8px',
+                boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
+              }} formatter={(value: any) => [`${value}%`, 'Percentage']} data-magicpath-id="119" data-magicpath-path="DashboardPage.tsx" />
+                <Legend verticalAlign="bottom" height={36} iconType="circle" wrapperStyle={{
+                fontSize: '12px'
+              }} data-magicpath-id="120" data-magicpath-path="DashboardPage.tsx" />
+              </RechartsPieChart>
+            </ResponsiveContainer>
           </div>
         </ChartCard>
 
-        {/* Sales Funnel */}
-        <ChartCard title="Sales Funnel" subtitle="Lead conversion through pipeline stages" data-magicpath-id="91" data-magicpath-path="DashboardPage.tsx">
-          <div className="h-64 bg-gradient-to-br from-muted/20 to-muted/40 rounded-lg flex items-center justify-center" data-magicpath-id="92" data-magicpath-path="DashboardPage.tsx">
-            <div className="text-center" data-magicpath-id="93" data-magicpath-path="DashboardPage.tsx">
-              <PieChart size={48} className="text-muted-foreground mx-auto mb-2" data-magicpath-id="94" data-magicpath-path="DashboardPage.tsx" />
-              <p className="text-sm text-muted-foreground" data-magicpath-id="95" data-magicpath-path="DashboardPage.tsx">Funnel visualization</p>
-            </div>
+        {/* Team Performance */}
+        <ChartCard title="Team Performance" subtitle="Monthly bookings by sales rep" data-magicpath-id="121" data-magicpath-path="DashboardPage.tsx">
+          <div className="h-64" data-magicpath-id="122" data-magicpath-path="DashboardPage.tsx">
+            <ResponsiveContainer width="100%" height="100%" data-magicpath-id="123" data-magicpath-path="DashboardPage.tsx">
+              <BarChart data={[{
+              name: 'Sarah J.',
+              current: 125000,
+              target: 100000
+            }, {
+              name: 'Mike C.',
+              current: 98000,
+              target: 100000
+            }, {
+              name: 'Emily D.',
+              current: 87000,
+              target: 100000
+            }, {
+              name: 'Alex R.',
+              current: 76000,
+              target: 100000
+            }, {
+              name: 'Lisa W.',
+              current: 112000,
+              target: 100000
+            }, {
+              name: 'David K.',
+              current: 89000,
+              target: 100000
+            }]} data-magicpath-id="124" data-magicpath-path="DashboardPage.tsx">
+                <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" opacity={0.3} data-magicpath-id="125" data-magicpath-path="DashboardPage.tsx" />
+                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{
+                fontSize: 11,
+                fill: '#6B7280'
+              }} data-magicpath-id="126" data-magicpath-path="DashboardPage.tsx" />
+                <YAxis axisLine={false} tickLine={false} tick={{
+                fontSize: 12,
+                fill: '#6B7280'
+              }} tickFormatter={value => `$${(value / 1000).toFixed(0)}K`} data-magicpath-id="127" data-magicpath-path="DashboardPage.tsx" />
+                <Tooltip contentStyle={{
+                backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                border: '1px solid #E5E7EB',
+                borderRadius: '8px',
+                boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
+              }} formatter={(value: any, name: string) => [`$${value.toLocaleString()}`, name === 'current' ? 'Current' : 'Target']} data-magicpath-id="128" data-magicpath-path="DashboardPage.tsx" />
+                <Bar dataKey="target" fill="#E5E7EB" radius={[4, 4, 0, 0]} data-magicpath-id="129" data-magicpath-path="DashboardPage.tsx" />
+                <Bar dataKey="current" fill="#3B82F6" radius={[4, 4, 0, 0]} data-magicpath-id="130" data-magicpath-path="DashboardPage.tsx" />
+                <Legend data-magicpath-id="131" data-magicpath-path="DashboardPage.tsx" />
+              </BarChart>
+            </ResponsiveContainer>
           </div>
         </ChartCard>
       </div>
 
       {/* Operational Views Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6" data-magicpath-id="96" data-magicpath-path="DashboardPage.tsx">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6" data-magicpath-id="132" data-magicpath-path="DashboardPage.tsx">
         {/* Activity Feed */}
-        <div className="lg:col-span-2" data-magicpath-id="97" data-magicpath-path="DashboardPage.tsx">
-          <ChartCard title="Activity Feed" subtitle="Recent sales activities and updates" actions={<button className="text-sm text-primary hover:underline flex items-center" data-magicpath-id="99" data-magicpath-path="DashboardPage.tsx">
-                View All <ArrowRight size={14} className="ml-1" data-magicpath-id="100" data-magicpath-path="DashboardPage.tsx" />
-              </button>} data-magicpath-id="98" data-magicpath-path="DashboardPage.tsx">
-            <div className="space-y-3 max-h-96 overflow-y-auto" data-magicpath-id="101" data-magicpath-path="DashboardPage.tsx">
-              {activityFeed.map((activity, index) => <ActivityFeedItem key={index} {...activity} data-magicpath-id="102" data-magicpath-path="DashboardPage.tsx" />)}
+        <div className="lg:col-span-2" data-magicpath-id="133" data-magicpath-path="DashboardPage.tsx">
+          <ChartCard title="Activity Feed" subtitle="Recent sales activities and updates" actions={<button className="text-sm text-primary hover:underline flex items-center" data-magicpath-id="135" data-magicpath-path="DashboardPage.tsx">
+                View All <ArrowRight size={14} className="ml-1" data-magicpath-id="136" data-magicpath-path="DashboardPage.tsx" />
+              </button>} data-magicpath-id="134" data-magicpath-path="DashboardPage.tsx">
+            <div className="space-y-3 max-h-96 overflow-y-auto" data-magicpath-id="137" data-magicpath-path="DashboardPage.tsx">
+              {activityFeed.map((activity, index) => <ActivityFeedItem key={index} {...activity} data-magicpath-id="138" data-magicpath-path="DashboardPage.tsx" />)}
             </div>
           </ChartCard>
         </div>
 
         {/* Leaderboard */}
-        <LeaderboardCard title="Top Performers" data={leaderboardData} data-magicpath-id="103" data-magicpath-path="DashboardPage.tsx" />
+        <LeaderboardCard title="Top Performers" data={leaderboardData} data-magicpath-id="139" data-magicpath-path="DashboardPage.tsx" />
       </div>
 
       {/* AI Insights Grid */}
-      <div data-magicpath-id="104" data-magicpath-path="DashboardPage.tsx">
-        <div className="flex items-center justify-between mb-6" data-magicpath-id="105" data-magicpath-path="DashboardPage.tsx">
-          <div data-magicpath-id="106" data-magicpath-path="DashboardPage.tsx">
-            <h2 className="text-xl font-semibold text-foreground" data-magicpath-id="107" data-magicpath-path="DashboardPage.tsx">AI Insights</h2>
-            <p className="text-sm text-muted-foreground" data-magicpath-id="108" data-magicpath-path="DashboardPage.tsx">Powered by machine learning analysis</p>
+      <div data-magicpath-id="140" data-magicpath-path="DashboardPage.tsx">
+        <div className="flex items-center justify-between mb-6" data-magicpath-id="141" data-magicpath-path="DashboardPage.tsx">
+          <div data-magicpath-id="142" data-magicpath-path="DashboardPage.tsx">
+            <h2 className="text-xl font-semibold text-foreground" data-magicpath-id="143" data-magicpath-path="DashboardPage.tsx">AI Insights</h2>
+            <p className="text-sm text-muted-foreground" data-magicpath-id="144" data-magicpath-path="DashboardPage.tsx">Powered by machine learning analysis</p>
           </div>
-          <button className="text-sm text-primary hover:underline flex items-center" data-magicpath-id="109" data-magicpath-path="DashboardPage.tsx">
-            View All Insights <ArrowRight size={14} className="ml-1" data-magicpath-id="110" data-magicpath-path="DashboardPage.tsx" />
+          <button className="text-sm text-primary hover:underline flex items-center" data-magicpath-id="145" data-magicpath-path="DashboardPage.tsx">
+            View All Insights <ArrowRight size={14} className="ml-1" data-magicpath-id="146" data-magicpath-path="DashboardPage.tsx" />
           </button>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" data-magicpath-id="111" data-magicpath-path="DashboardPage.tsx">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" data-magicpath-id="147" data-magicpath-path="DashboardPage.tsx">
           {aiInsights.map((insight, index) => <motion.div key={index} initial={{
           opacity: 0,
           y: 20
@@ -508,43 +778,43 @@ export const DashboardPage: React.FC = () => {
           y: 0
         }} transition={{
           delay: index * 0.1
-        }} data-magicpath-id="112" data-magicpath-path="DashboardPage.tsx">
-              <AIInsightCard {...insight} data-magicpath-id="113" data-magicpath-path="DashboardPage.tsx" />
+        }} data-magicpath-id="148" data-magicpath-path="DashboardPage.tsx">
+              <AIInsightCard {...insight} data-magicpath-id="149" data-magicpath-path="DashboardPage.tsx" />
             </motion.div>)}
         </div>
       </div>
 
       {/* Quick Actions */}
-      <div className="bg-card/50 backdrop-blur-sm border border-border rounded-xl p-6" data-magicpath-id="114" data-magicpath-path="DashboardPage.tsx">
-        <h3 className="text-lg font-semibold text-foreground mb-4" data-magicpath-id="115" data-magicpath-path="DashboardPage.tsx">Quick Actions</h3>
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3" data-magicpath-id="116" data-magicpath-path="DashboardPage.tsx">
+      <div className="bg-card/50 backdrop-blur-sm border border-border rounded-xl p-6" data-magicpath-id="150" data-magicpath-path="DashboardPage.tsx">
+        <h3 className="text-lg font-semibold text-foreground mb-4" data-magicpath-id="151" data-magicpath-path="DashboardPage.tsx">Quick Actions</h3>
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3" data-magicpath-id="152" data-magicpath-path="DashboardPage.tsx">
           {[{
           label: 'Import CSV',
-          icon: <Download size={16} data-magicpath-id="117" data-magicpath-path="DashboardPage.tsx" />
+          icon: <Download size={16} data-magicpath-id="153" data-magicpath-path="DashboardPage.tsx" />
         }, {
           label: 'Create Playbook',
-          icon: <PieChart size={16} data-magicpath-id="118" data-magicpath-path="DashboardPage.tsx" />
+          icon: <PieChart size={16} data-magicpath-id="154" data-magicpath-path="DashboardPage.tsx" />
         }, {
           label: 'New Sequence',
-          icon: <Mail size={16} data-magicpath-id="119" data-magicpath-path="DashboardPage.tsx" />
+          icon: <Mail size={16} data-magicpath-id="155" data-magicpath-path="DashboardPage.tsx" />
         }, {
           label: 'Add Contact',
-          icon: <Users size={16} data-magicpath-id="120" data-magicpath-path="DashboardPage.tsx" />
+          icon: <Users size={16} data-magicpath-id="156" data-magicpath-path="DashboardPage.tsx" />
         }, {
           label: 'Create Deal',
-          icon: <DollarSign size={16} data-magicpath-id="121" data-magicpath-path="DashboardPage.tsx" />
+          icon: <DollarSign size={16} data-magicpath-id="157" data-magicpath-path="DashboardPage.tsx" />
         }, {
           label: 'Connect Integration',
-          icon: <Zap size={16} data-magicpath-id="122" data-magicpath-path="DashboardPage.tsx" />
+          icon: <Zap size={16} data-magicpath-id="158" data-magicpath-path="DashboardPage.tsx" />
         }].map((action, index) => <motion.button key={index} whileHover={{
           scale: 1.02
         }} whileTap={{
           scale: 0.98
-        }} className="flex flex-col items-center space-y-2 p-4 bg-background border border-border rounded-lg hover:bg-accent/30 transition-all duration-200" data-magicpath-id="123" data-magicpath-path="DashboardPage.tsx">
-              <div className="p-2 bg-primary/10 text-primary rounded-lg" data-magicpath-id="124" data-magicpath-path="DashboardPage.tsx">
+        }} className="flex flex-col items-center space-y-2 p-4 bg-background border border-border rounded-lg hover:bg-accent/30 transition-all duration-200" data-magicpath-id="159" data-magicpath-path="DashboardPage.tsx">
+              <div className="p-2 bg-primary/10 text-primary rounded-lg" data-magicpath-id="160" data-magicpath-path="DashboardPage.tsx">
                 {action.icon}
               </div>
-              <span className="text-xs font-medium text-foreground text-center" data-magicpath-id="125" data-magicpath-path="DashboardPage.tsx">{action.label}</span>
+              <span className="text-xs font-medium text-foreground text-center" data-magicpath-id="161" data-magicpath-path="DashboardPage.tsx">{action.label}</span>
             </motion.button>)}
         </div>
       </div>
