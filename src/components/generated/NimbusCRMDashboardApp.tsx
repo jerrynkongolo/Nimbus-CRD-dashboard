@@ -410,11 +410,67 @@ export const NimbusCRMDashboardApp: React.FC = () => {
             <div className="bg-background border border-border rounded-lg p-4" data-magicpath-id="120" data-magicpath-path="NimbusCRMDashboardApp.tsx">
               <h4 className="font-medium text-foreground mb-3" data-magicpath-id="121" data-magicpath-path="NimbusCRMDashboardApp.tsx">Recent Records</h4>
               <div className="space-y-3" data-magicpath-id="122" data-magicpath-path="NimbusCRMDashboardApp.tsx">
-                {[1, 2, 3].map(item => <div key={item} className="flex items-center space-x-3" data-magicpath-id="123" data-magicpath-path="NimbusCRMDashboardApp.tsx">
-                    <div className="w-6 h-6 bg-muted rounded-full" data-magicpath-id="124" data-magicpath-path="NimbusCRMDashboardApp.tsx"></div>
-                    <div className="flex-1" data-magicpath-id="125" data-magicpath-path="NimbusCRMDashboardApp.tsx">
-                      <p className="text-sm text-foreground" data-magicpath-id="126" data-magicpath-path="NimbusCRMDashboardApp.tsx">Acme Corp</p>
-                      <p className="text-xs text-muted-foreground" data-magicpath-id="127" data-magicpath-path="NimbusCRMDashboardApp.tsx">Updated 5m ago</p>
+                {[{
+              name: "Sarah Johnson",
+              company: "TechFlow Solutions",
+              time: "2m ago",
+              avatar: "SJ"
+            }, {
+              name: "Michael Chen",
+              company: "DataVault Inc",
+              time: "5m ago",
+              avatar: "MC"
+            }, {
+              name: "Emily Rodriguez",
+              company: "CloudSync Corp",
+              time: "8m ago",
+              avatar: "ER"
+            }, {
+              name: "David Kim",
+              company: "InnovateLab",
+              time: "12m ago",
+              avatar: "DK"
+            }, {
+              name: "Lisa Thompson",
+              company: "NextGen Systems",
+              time: "15m ago",
+              avatar: "LT"
+            }, {
+              name: "James Wilson",
+              company: "FutureScale",
+              time: "18m ago",
+              avatar: "JW"
+            }, {
+              name: "Anna Martinez",
+              company: "QuantumLeap",
+              time: "22m ago",
+              avatar: "AM"
+            }, {
+              name: "Robert Taylor",
+              company: "StreamlineOps",
+              time: "25m ago",
+              avatar: "RT"
+            }, {
+              name: "Jennifer Lee",
+              company: "AgileCore",
+              time: "28m ago",
+              avatar: "JL"
+            }, {
+              name: "Thomas Brown",
+              company: "VelocityTech",
+              time: "32m ago",
+              avatar: "TB"
+            }].map((record, index) => <div key={index} className="flex items-center space-x-3 hover:bg-muted/30 rounded-lg p-2 transition-colors cursor-pointer" data-magicpath-id="123" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+                    <div className="w-8 h-8 bg-gradient-to-br from-primary/20 to-primary/10 rounded-full flex items-center justify-center" data-magicpath-id="124" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+                      <span className="text-xs font-semibold text-primary" data-magicpath-id="125" data-magicpath-path="NimbusCRMDashboardApp.tsx">{record.avatar}</span>
+                    </div>
+                    <div className="flex-1 min-w-0" data-magicpath-id="126" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+                      <p className="text-sm font-medium text-foreground truncate" data-magicpath-id="127" data-magicpath-path="NimbusCRMDashboardApp.tsx">{record.name}</p>
+                      <p className="text-xs text-muted-foreground truncate" data-magicpath-id="128" data-magicpath-path="NimbusCRMDashboardApp.tsx">{record.company}</p>
+                    </div>
+                    <div className="text-xs text-muted-foreground flex items-center" data-magicpath-id="129" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+                      <Clock size={12} className="mr-1" data-magicpath-id="130" data-magicpath-path="NimbusCRMDashboardApp.tsx" />
+                      {record.time}
                     </div>
                   </div>)}
               </div>
@@ -423,8 +479,8 @@ export const NimbusCRMDashboardApp: React.FC = () => {
         </motion.div>}
 
       {/* Right Rail Toggle (when closed) */}
-      {!rightRailOpen && <button onClick={() => setRightRailOpen(true)} className="fixed right-4 top-1/2 transform -translate-y-1/2 p-2 bg-card border border-border rounded-lg shadow-lg hover:bg-accent transition-colors" data-magicpath-id="128" data-magicpath-path="NimbusCRMDashboardApp.tsx">
-          <Bot size={16} className="text-muted-foreground" data-magicpath-id="129" data-magicpath-path="NimbusCRMDashboardApp.tsx" />
+      {!rightRailOpen && <button onClick={() => setRightRailOpen(true)} className="fixed right-4 top-1/2 transform -translate-y-1/2 p-2 bg-card border border-border rounded-lg shadow-lg hover:bg-accent transition-colors" data-magicpath-id="131" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+          <Bot size={16} className="text-muted-foreground" data-magicpath-id="132" data-magicpath-path="NimbusCRMDashboardApp.tsx" />
         </button>}
     </div>;
 };
