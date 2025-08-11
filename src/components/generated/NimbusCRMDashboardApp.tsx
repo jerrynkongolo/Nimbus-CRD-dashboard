@@ -185,8 +185,8 @@ export const NimbusCRMDashboardApp: React.FC = () => {
 
               {/* User Avatar */}
               <div className="flex items-center space-x-2 cursor-pointer" data-magicpath-id="52" data-magicpath-path="NimbusCRMDashboardApp.tsx">
-                <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center" data-magicpath-id="53" data-magicpath-path="NimbusCRMDashboardApp.tsx">
-                  <User size={16} className="text-primary-foreground" data-magicpath-id="54" data-magicpath-path="NimbusCRMDashboardApp.tsx" />
+                <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center overflow-hidden" data-magicpath-id="53" data-magicpath-path="NimbusCRMDashboardApp.tsx">
+                  <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop&crop=face&auto=format&q=80" alt="User profile picture" className="w-full h-full object-cover" data-magicpath-id="54" data-magicpath-path="NimbusCRMDashboardApp.tsx" />
                 </div>
                 <ChevronDown size={16} className="text-muted-foreground" data-magicpath-id="55" data-magicpath-path="NimbusCRMDashboardApp.tsx" />
               </div>
