@@ -4,6 +4,8 @@ import { Search, Plus, Bell, HelpCircle, User, ChevronDown, Home, Inbox, Users, 
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Area, AreaChart } from 'recharts';
 import { DashboardPage } from './DashboardPage';
 import { InboxPage } from './InboxPage';
+import logo from '../../assets/CRM-logo.png';
+
 interface KPITileProps {
   title: string;
   value: string;
@@ -113,12 +115,7 @@ export const NimbusCRMDashboardApp: React.FC = () => {
         <div className="p-6 border-b border-border">
           <div className="flex items-center">
             <div className="w-8 h-8 bg-gradient-to-br from-primary via-primary/80 to-primary/60 rounded-xl flex items-center justify-center shadow-lg relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent"></div>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="relative z-10">
-                <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="currentColor" className="text-primary-foreground" />
-                <path d="M2 17L12 22L22 17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary-foreground" />
-                <path d="M2 12L12 17L22 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary-foreground" />
-              </svg>
+              <img src={logo} alt="logo" />
             </div>
             {!sidebarCollapsed && <div className="ml-3">
                 <h1 className="font-semibold text-foreground">Nimbus CRM</h1>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Plus, Bell, HelpCircle, User, ChevronDown, Home, Inbox, Users, Building2, Contact, Handshake, BarChart3, Calendar, CheckSquare, PieChart, Settings, Bot, Activity, Clock, Menu, X, ChevronLeft, ChevronRight, Zap, FileText, Target } from 'lucide-react';
+import logo from '../../assets/logo.png';
 interface NavigationItemProps {
   icon: React.ReactNode;
   label: string;
@@ -199,7 +200,7 @@ const LeftSidebar: React.FC<LeftSidebarProps> = ({
           <motion.div whileHover={{
           scale: 1.05
         }} className="w-8 h-8 bg-gradient-to-br from-primary to-primary/80 rounded-lg flex items-center justify-center shadow-sm">
-            <span className="text-primary-foreground font-bold text-sm">N</span>
+            <img src={logo} alt="logo" />
           </motion.div>
           
           <AnimatePresence>
